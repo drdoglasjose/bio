@@ -14,64 +14,106 @@
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="avatar-perfil.jpg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@300;400;500;700;800;900&display=swap" rel="stylesheet">
 <style>
-  * { margin:0; padding:0; box-sizing:border-box; }
-  html,body { min-height:100%; }
-  body {
-    font-family: Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
-    background: linear-gradient(180deg, #F2E07A 0%, #E7CF4E 35%, #D9B83A 70%, #C9A227 100%);
-    color:#111111;
-    display:flex; flex-direction:column; align-items:center;
-    padding: 18px 16px 28px;
+  :root{
+    --creme:#F6F1E7; --creme2:#EFE7D8; --papel:#FBF8F1; --linho:#E4D9C4;
+    --preto:#111111; --grafite:#3A362E; --suave:#7A7263; --amarelo:#F2C230;
   }
-  .topbar { width:100%; max-width:580px; display:flex; justify-content:flex-end; }
-  .share-btn {
-    width:40px; height:40px; border:none; border-radius:12px; cursor:pointer;
-    background: rgba(255,255,255,.45); display:flex; align-items:center; justify-content:center;
+  *{margin:0;padding:0;box-sizing:border-box}
+  html,body{min-height:100%}
+  body{
+    font-family:'Archivo',-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+    color:var(--preto);
+    background-color:var(--creme);
+    background-image:url('textura-linho.jpg');
+    background-size:420px auto;
+    background-repeat:repeat;
+    display:flex;flex-direction:column;align-items:center;
+    padding:0 18px 30px;
+    position:relative;
   }
-  .share-btn svg { width:20px; height:20px; }
-  .avatar { width:96px; height:96px; border-radius:50%; object-fit:cover; margin-top:26px; }
-  h1 { font-size:20px; font-weight:700; margin-top:14px; text-align:center; }
-  .bio { font-size:14px; margin-top:6px; text-align:center; line-height:1.55; }
-  a.cta {
-    display:block; width:100%; max-width:580px; text-align:center; text-decoration:none;
-    background:#0B1220; color:#ffffff; font-weight:700; font-size:16px;
-    padding:16px 20px; border-radius:8px; margin-top:26px;
-    transition: opacity .12s ease, transform .12s ease;
+  body::before{
+    content:"";position:fixed;inset:0;pointer-events:none;
+    background:linear-gradient(180deg,rgba(246,241,231,.55) 0%,rgba(246,241,231,.88) 34%,rgba(246,241,231,.94) 100%);
   }
-  a.cta:hover { opacity:.92; transform:translateY(-1px); }
-  .social { display:flex; gap:18px; margin-top:16px; align-items:center; }
-  .social a { color:#111111; display:flex; }
-  .social svg { width:26px; height:26px; }
-  .section { font-size:16px; font-weight:700; margin:34px 0 22px; text-align:center; }
-  .links { width:100%; max-width:580px; display:flex; flex-direction:column; gap:16px; }
-  a.loc {
-    display:flex; align-items:center; gap:12px; text-decoration:none;
-    background:#0B1220; border-radius:8px; padding:8px 10px; min-height:64px;
-    transition: opacity .12s ease, transform .12s ease;
+  .wrap{position:relative;width:100%;max-width:560px;display:flex;flex-direction:column;align-items:center}
+  .topbar{width:100%;display:flex;justify-content:flex-end;padding-top:16px}
+  .share-btn{width:40px;height:40px;border:1px solid rgba(17,17,17,.14);border-radius:50%;cursor:pointer;background:rgba(251,248,241,.85);display:flex;align-items:center;justify-content:center}
+  .share-btn svg{width:18px;height:18px}
+  .kicker{margin-top:26px;font-size:11px;font-weight:500;letter-spacing:.42em;text-transform:uppercase;color:var(--grafite);text-align:center;padding-left:.42em}
+  .foto-cartao{
+    margin-top:18px;background:var(--papel);padding:10px 10px 26px;
+    border-radius:3px 14px 4px 12px/12px 4px 14px 3px;
+    box-shadow:0 14px 30px rgba(90,76,50,.16),0 2px 6px rgba(90,76,50,.10);
+    transform:rotate(-1.2deg);
   }
-  a.loc:hover { opacity:.92; transform:translateY(-1px); }
-  a.loc img { width:48px; height:48px; border-radius:6px; object-fit:cover; flex:0 0 auto; }
-  a.loc .txt { flex:1; text-align:center; }
-  a.loc .t { color:#ffffff; font-weight:700; font-size:15px; line-height:1.25; }
-  a.loc .s { color:#C7CDD6; font-size:12px; margin-top:3px; display:flex; align-items:center; justify-content:center; gap:4px; }
-  a.loc .s svg { width:12px; height:12px; flex:0 0 auto; }
-  a.loc .dots { color:#C7CDD6; font-size:18px; line-height:1; padding:0 4px; flex:0 0 auto; }
-  footer { margin-top:auto; padding-top:44px; font-size:12px; color:#2b2505; text-align:center; }
+  .avatar{width:132px;height:132px;object-fit:cover;display:block;border-radius:2px}
+  .logo-cartao{
+    margin-top:18px;background:var(--papel);padding:8px 14px 7px;
+    border-radius:3px 12px 4px 10px/10px 4px 12px 3px;
+    box-shadow:0 8px 18px rgba(90,76,50,.13),0 1px 4px rgba(90,76,50,.08);
+  }
+  .logo-cartao img{width:118px;max-width:38vw;display:block}
+  .bio{margin-top:20px;font-size:14px;font-weight:400;text-align:center;line-height:1.65;color:var(--grafite)}
+  .bio .proc{white-space:nowrap;font-size:clamp(10px,3.55vw,14px);letter-spacing:-.01em}
+  .linha{width:52px;height:1px;background:var(--preto);opacity:.55;margin-top:20px}
+  .social{display:flex;gap:22px;margin-top:20px;align-items:center}
+  .social a{color:var(--preto);display:flex}
+  .social svg{width:25px;height:25px}
+  a.cta{
+    display:block;width:100%;text-align:center;text-decoration:none;
+    background:var(--preto);color:#fff;font-weight:800;font-size:16px;letter-spacing:.02em;
+    padding:17px 20px;border-radius:4px;margin-top:26px;
+    box-shadow:0 12px 24px rgba(17,17,17,.18);
+    transition:transform .12s ease,opacity .12s ease;
+  }
+  a.cta .ponto{color:var(--amarelo)}
+  a.cta:hover{opacity:.93;transform:translateY(-1px)}
+  .cta-sub{margin-top:9px;font-size:12px;color:var(--suave);text-align:center;letter-spacing:.04em}
+  .section{margin:36px 0 4px;font-size:11px;font-weight:500;letter-spacing:.42em;text-transform:uppercase;color:var(--grafite);text-align:center;padding-left:.42em}
+  .links{width:100%;display:flex;flex-direction:column;gap:14px;margin-top:16px}
+  a.loc{
+    display:flex;align-items:center;gap:13px;text-decoration:none;color:var(--preto);
+    background:var(--papel);
+    border-radius:3px 12px 4px 10px/10px 4px 12px 3px;
+    padding:10px 12px;min-height:72px;
+    box-shadow:0 10px 22px rgba(90,76,50,.14),0 1px 4px rgba(90,76,50,.08);
+    transition:transform .12s ease,box-shadow .12s ease;
+  }
+  a.loc:hover{transform:translateY(-1px);box-shadow:0 14px 26px rgba(90,76,50,.18),0 2px 6px rgba(90,76,50,.10)}
+  a.loc img{width:52px;height:52px;border-radius:3px;object-fit:cover;flex:0 0 auto}
+  a.loc .txt{flex:1}
+  a.loc .t{font-weight:800;font-size:15px;line-height:1.25}
+  a.loc .s{color:var(--suave);font-size:12px;margin-top:3px;display:flex;align-items:center;gap:4px}
+  a.loc .s svg{width:12px;height:12px;flex:0 0 auto}
+  a.loc .seta{font-size:18px;color:var(--suave);padding:0 2px;flex:0 0 auto}
+  .algodao{margin-top:34px;width:150px;border-radius:3px 12px 4px 10px/10px 4px 12px 3px;box-shadow:0 10px 22px rgba(90,76,50,.16);transform:rotate(1.4deg)}
+  footer{margin-top:26px;font-size:11px;letter-spacing:.18em;text-transform:uppercase;color:var(--suave);text-align:center}
 </style>
 </head>
 <body>
+<div class="wrap">
   <div class="topbar">
     <button class="share-btn" id="shareBtn" aria-label="Compartilhar">
       <svg viewBox="0 0 24 24" fill="none" stroke="#111111" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12v7a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-7"/><path d="M12 3v13"/><path d="m7 8 5-5 5 5"/></svg>
     </button>
   </div>
 
-  <img class="avatar" src="avatar-perfil.jpg" alt="Dr. Doglas José">
-  <h1>Dr. Doglas José</h1>
-  <p class="bio">Cirurgião &amp; Empreendedor | @faciumaligner<br>
-  Blefaroplastia • Rinoplastia • Injetáveis • Laser de CO₂<br>
-  📍 Bal. Camboriú • São Paulo</p>
+  <div class="kicker">Cirurgias da Face</div>
+
+  <div class="foto-cartao">
+    <img class="avatar" src="avatar-perfil.jpg" alt="Dr. Doglas José">
+  </div>
+
+  <p class="bio">Cirurgião &amp; Empreendedor | CRO/SC 20561<br>
+  <span class="proc">Blefaroplastia • Rinoplastia • Injetáveis • Laser de CO₂</span><br>
+  📍Baln. Camboriú &amp; São Paulo<br>
+  Agende sua avaliação 👇🏻</p>
+
+  <div class="linha"></div>
 
   <nav class="social">
     <a href="https://api.whatsapp.com/send?phone=5547988211362" aria-label="WhatsApp">
@@ -85,34 +127,36 @@
     </a>
   </nav>
 
-  <a class="cta" href="https://is.gd/uvIx8z">Agende sua avaliação</a>
+  <a class="cta" href="https://is.gd/uvIx8z">Agende sua avaliação<span class="ponto">.</span></a>
+  <div class="cta-sub">Presencial ou on-line — duas formas de iniciar a sua jornada.</div>
 
   <div class="section">Locais de Atendimento</div>
 
   <nav class="links">
     <a class="loc" href="https://www.google.com/maps/dir/?api=1&amp;destination=Balne%C3%A1rio%20Cambori%C3%BA%2FSC%20%7C%20CBA%20Clinic%2C%20R.%20Dinamarca%2C%20141%20-%20Na%C3%A7%C3%B5es%2C%20Balne%C3%A1rio%20Cambori%C3%BA%20-%20SC%2C%2088338-315%2C%20Brazil&amp;query_place_id=ChIJ6YbN2aE43JQRPQmJ6i8zP5A" target="_blank" rel="noopener">
-      <img src="thumb-bc.jpg" alt="Balneário Camboriú">
+      <img src="thumb-bc-nova.jpg" alt="Balneário Camboriú">
       <span class="txt">
         <span class="t">Balneário Camboriú/SC | CBA Clinic</span>
         <span class="s"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a7 7 0 0 0-7 7c0 5.2 7 13 7 13s7-7.8 7-13a7 7 0 0 0-7-7zm0 9.5A2.5 2.5 0 1 1 12 6.5a2.5 2.5 0 0 1 0 5z"/></svg>R. Dinamarca, 141 - Nações, Balneário Camboriú</span>
       </span>
-      <span class="dots">⋮</span>
+      <span class="seta">›</span>
     </a>
     <a class="loc" href="https://www.google.com/maps/dir/?api=1&amp;destination=S%C3%A3o%20Paulo%2FSP%20%7C%20Vila%20Mariana%20Day%20Hospital%2C%20R.%20Dr.%20Diogo%20de%20Faria%2C%20199%20-%20Vila%20Clementino%2C%20S%C3%A3o%20Paulo%20-%20SP%2C%2004037-000%2C%20Brazil&amp;query_place_id=ChIJg8m5b9lXzpQR0h-3P5q4k8U" target="_blank" rel="noopener">
-      <img src="thumb-sp.jpg" alt="São Paulo">
+      <img src="thumb-sp-nova.jpg" alt="São Paulo">
       <span class="txt">
         <span class="t">São Paulo/SP | Vila Mariana Day Hospital</span>
         <span class="s"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a7 7 0 0 0-7 7c0 5.2 7 13 7 13s7-7.8 7-13a7 7 0 0 0-7-7zm0 9.5A2.5 2.5 0 1 1 12 6.5a2.5 2.5 0 0 1 0 5z"/></svg>R. Dr. Diogo de Faria, 199 - Vila Clementino, São Paulo</span>
       </span>
-      <span class="dots">⋮</span>
+      <span class="seta">›</span>
     </a>
   </nav>
 
   <footer>Dr. Doglas José • CRO/SC 20561</footer>
+</div>
 
 <script>
   document.getElementById('shareBtn').addEventListener('click', async function () {
-    const data = { title: 'Dr. Doglas José', text: 'Blefaroplastia & Lifting Facial', url: 'https://bio.doglasjose.com.br/' };
+    const data = { title: 'Dr. Doglas José', text: 'Cirurgias da Face', url: 'https://bio.doglasjose.com.br/' };
     if (navigator.share) { try { await navigator.share(data); } catch (e) {} }
     else if (navigator.clipboard) { await navigator.clipboard.writeText(data.url); this.setAttribute('aria-label', 'Link copiado'); }
   });
